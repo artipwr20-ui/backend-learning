@@ -1,0 +1,14 @@
+node_modules/
+src/
+!src/
+src/*
+!src/db/
+src/db/*
+!src/db/.gitkeep
+public/
+.env
+.env.*
+*.log
+
+.DS_Store
+Thumbs.db

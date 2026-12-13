@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{basecampy}}/api/v1/login"
+method: POST
+headers:
+  - key: Host
+    value: ""
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"one@one.com\",\r
+
+    \    \"username\": \"one\",\r
+
+    \    \"password\": \"123456\"\r
+
+    }"
+order: 1000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 2xx', function () {
+        pm.expect(pm.response.code).to.be.within(200, 299);
+      });
+      pm.test('Body is unchanged plain text', function () {
+        const text = pm.response.text().trim();
+        pm.expect(text).to.eql('Welcome to basecampy');
+      });
+      pm.test('Response time is close to baseline (under 500 ms)', function () {
+        pm.expect(pm.response.responseTime).to.be.below(500);
+      });
+    language: text/javascript
