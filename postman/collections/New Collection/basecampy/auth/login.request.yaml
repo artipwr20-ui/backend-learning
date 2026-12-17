@@ -1,15 +1,19 @@
 $kind: http-request
-url: "{{basecampy}}/api/v1/auth/login"
-method: GET
+url: "{{baseUrl}}/api/v1/auth/login"
+method: POST
 body:
   type: json
-  content: "{\r
-
-    \    \"email\": \"one@one.com\",\r
-
-    \    \"username\": \"one\",\r
-
-    \    \"password\": \"123456\"\r
-
-    }"
-order: 1738
+  content: |-
+    {
+      "email": "one@one.com",
+      "password": "123456"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      if (pm.response.code === 200) {
+        const json = pm.response.json();
+        pm.collectionVariables.set('accessToken', json.data.accessToken);
+      }
+order: 2000

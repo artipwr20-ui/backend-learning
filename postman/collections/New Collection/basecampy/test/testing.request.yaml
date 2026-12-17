@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{basecampy}}/api/v1/login"
+url: "{{basecampy}}/api/v1/auth/login"
 method: POST
 headers:
   - key: Host

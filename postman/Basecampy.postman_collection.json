@@ -67,6 +67,36 @@
           "raw": "{\n  \"email\": \"artip@example.com\",\n  \"password\": \"Password123\"\n}"
         },
         "url": "{{baseUrl}}/api/v1/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.unset('accessToken');",
+              "pm.test('Login response includes an access token', function () {",
+              "  const response = pm.response.json();",
+              "  pm.expect(response).to.have.nested.property('data.accessToken').that.is.a('string').and.not.empty;",
+              "  pm.environment.set('accessToken', response.data.accessToken);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/logout"
       }
     }
   ]
